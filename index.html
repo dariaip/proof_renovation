@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Доказательный ремонт — независимый фотоотчёт по этапам</title>
+  <meta name="description" content="Независимый фотоотчёт по этапам ремонта с датами, геометками и сверкой с планом. PDF для спора с подрядчиком, приёмки или суда. Пакет из 10 проверок — 1 900 ₽.">
+
+  <!-- ============ YANDEX.METRIKA (замените XXXXXXX на свой номер счётчика) ============ -->
+  <!--
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(XXXXXXX, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/XXXXXXX" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  -->
+
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-soft: #161a22;
+      --card: #1c212b;
+      --text: #eef1f6;
+      --muted: #a6afbd;
+      --accent: #ff6b35;
+      --accent-hover: #ff8354;
+      --border: #2a3240;
+      --success: #2ecc71;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 17, 21, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--accent); }
+    .header-cta {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+    .header-cta:hover { background: var(--accent-hover); }
+
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 16px 32px;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      text-align: center;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:active { transform: translateY(1px); }
+    .btn-lg { padding: 18px 40px; font-size: 17px; width: 100%; max-width: 400px; }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 0%, rgba(255, 107, 53, 0.12), transparent 60%);
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 46px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p.sub {
+      font-size: clamp(16px, 2.2vw, 19px);
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+    .hero .price-note {
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+    .hero .price-note strong { color: var(--text); }
+
+    .trust-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 24px;
+      font-size: 14px;
+      color: var(--muted);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 100px;
+    }
+    .trust-line svg { flex-shrink: 0; }
+
+    /* ---------- SECTIONS ---------- */
+    section { padding: 64px 0; }
+    section.alt { background: var(--bg-soft); }
+
+    .section-title {
+      font-size: clamp(24px, 3.5vw, 34px);
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 40px;
+      font-size: 16px;
+    }
+
+    /* ---------- PAIN ---------- */
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .pain-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .pain-card .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 107, 53, 0.15);
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .pain-card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .pain-card p { color: var(--muted); font-size: 15px; }
+
+    /* ---------- STEPS ---------- */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      counter-reset: step;
+    }
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      position: relative;
+    }
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 18px;
+    }
+    .step h3 { font-size: 17px; margin-bottom: 8px; }
+    .step p { color: var(--muted); font-size: 15px; }
+
+    /* ---------- INCLUDES ---------- */
+    .includes-list {
+      list-style: none;
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+    .includes-list li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      font-size: 15px;
+    }
+    .check {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(46, 204, 113, 0.15);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    /* ---------- PRICING ---------- */
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .price-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 20px 60px -20px rgba(255, 107, 53, 0.4);
+    }
+    .badge {
+      position: absolute;
+      top: -12px;
+      left: 32px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 100px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .price-card h3 { font-size: 18px; margin-bottom: 8px; }
+    .price-card .price {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 8px 0 4px;
+    }
+    .price-card .price .old {
+      font-size: 20px;
+      color: var(--muted);
+      text-decoration: line-through;
+      font-weight: 500;
+      margin-left: 8px;
+    }
+    .price-card .price-desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .price-card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 28px;
+      flex: 1;
+    }
+    .price-card ul li {
+      font-size: 14px;
+      color: var(--muted);
+      padding-left: 22px;
+      position: relative;
+    }
+    .price-card ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    /* ---------- FORM ---------- */
+    .form-wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+    }
+    .form-wrap h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+      text-align: center;
+      letter-spacing: -0.02em;
+    }
+    .form-wrap p.form-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .form-group label .req { color: var(--accent); }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .form-group input.error { border-color: #e74c3c; }
+    .error-msg {
+      color: #e74c3c;
+      font-size: 13px;
+      margin-top: 6px;
+      display: none;
+    }
+    .error-msg.show { display: block; }
+
+    .form-checkbox {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .form-checkbox input {
+      margin-top: 3px;
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+    }
+    .form-checkbox a { color: var(--text); text-decoration: underline; }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+    .form-success.show { display: block; }
+    .form-success .icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(46, 204, 113, 0.15);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 20px;
+    }
+    .form-success h3 { margin-bottom: 10px; }
+    .form-success p { color: var(--muted); font-size: 15px; }
+
+    /* ---------- FAQ ---------- */
+    .faq-list { max-width: 720px; margin: 0 auto; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-item:first-child { border-top: 1px solid var(--border); }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      text-align: left;
+      padding: 22px 0;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-family: inherit;
+    }
+    .faq-q .plus {
+      font-size: 24px;
+      color: var(--accent);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    .faq-item.open .plus { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .faq-a-inner { padding-bottom: 22px; }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer a { text-decoration: underline; }
+    footer .disclaimer {
+      max-width: 640px;
+      margin: 16px auto 0;
+      font-size: 12px;
+      opacity: 0.7;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .pricing {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 48px 0; }
+      .hero { padding: 56px 0 40px; }
+      .form-wrap { padding: 28px 22px; }
+      .btn-lg { font-size: 15px; padding: 16px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <div class="logo">Доказательный<span>Ремонт</span></div>
+    <a href="#form" class="header-cta">Предзаказ −50%</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <h1>Независимый фотоотчёт по этапам ремонта — <span>с датами, геометками и сверкой с планом</span></h1>
+    <p class="sub">Докажите брак подрядчику до того, как он получит деньги. PDF-отчёт для спора, приёмки или суда.</p>
+    <a href="#form" class="btn btn-lg">Забронировать предзаказ</a>
+    <p class="price-note">Пакет из 10 проверок — <strong>1 900 ₽</strong>, предзаказ со скидкой <strong>950 ₽</strong></p>
+    <div class="trust-line">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+      Отчёт фиксирует дату, время и геолокацию каждой проверки
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Почему фото в мессенджере не работает</h2>
+    <p class="section-sub">Пока проблема не случилась, кажется, что всё под контролем. После — доказать что-либо уже нельзя.</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="num">1</div>
+        <h3>«Фото есть, но доказательством не являются»</h3>
+        <p>Снимки без даты и привязки к объекту суды не принимают. Стоимость устранения недостатков в реальных делах доходит до 1,23 млн ₽.</p>
+      </div>
+      <div class="pain-card">
+        <div class="num">2</div>
+        <h3>«Брак виден только когда поздно»</h3>
+        <p>Скрытые дефекты — пустоты в кладке, отсутствие гидроизоляции — проявляются через месяцы, когда подрядчик уже получил деньги.</p>
+      </div>
+      <div class="pain-card">
+        <div class="num">3</div>
+        <h3>«Надзор стоит как половина ремонта»</h3>
+        <p>Авторский надзор — 3 500–10 000 ₽/м². Для квартиры 60 м² это 210 000–600 000 ₽. Вы платите за контроль, который не всегда нужен целиком.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="alt">
+  <div class="container">
+    <h2 class="section-title">Как это работает</h2>
+    <p class="section-sub">Обычный смартфон. Без LiDAR и специального оборудования.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>Загрузите план</h3>
+        <p>PDF или фото от застройщика, БТИ или дизайн-проект.</p>
+      </div>
+      <div class="step">
+        <h3>Фотографируйте этап</h3>
+        <p>На телефон — с геометкой и датой. Система сама подтянет метаданные.</p>
+      </div>
+      <div class="step">
+        <h3>Получите PDF-отчёт</h3>
+        <p>Хронология, наложение на план, карта расхождений по каждому этапу.</p>
+      </div>
+      <div class="step">
+        <h3>Используйте в диалоге</h3>
+        <p>Покажите подрядчику или приложите к претензии и иску.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUDES -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Что входит в пакет</h2>
+    <p class="section-sub">Всё, чтобы зафиксировать этап и иметь доказательство.</p>
+    <ul class="includes-list">
+      <li><span class="check">✓</span><span><strong>10 проверок по этапам</strong> — черновые, скрытые работы, чистовые</span></li>
+      <li><span class="check">✓</span><span><strong>Хронологический PDF</strong> с датой, временем и геометкой каждой проверки</span></li>
+      <li><span class="check">✓</span><span><strong>Сверка с планом</strong> — визуальное наложение фото на чертёж</span></li>
+      <li><span class="check">✓</span><span><strong>Карта расхождений</strong> — где геометрия не совпадает с проектом</span></li>
+      <li><span class="check">✓</span><span><strong>Шаринг по ссылке</strong> — отправьте отчёт юристу или в чат</span></li>
+      <li><span class="check">✓</span><span><strong>Человеческий асессор</strong> на спорных случаях — за доплату</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="alt">
+  <div class="container">
+    <h2 class="section-title">Тарифы</h2>
+    <p class="section-sub">Начните с одного объекта — без подписки и обязательств.</p>
+    <div class="pricing">
+      <div class="price-card">
+        <h3>Разовый отчёт</h3>
+        <div class="price">490 ₽</div>
+        <div class="price-desc">за одну проверку этапа</div>
+        <ul>
+          <li>1 этап на выбор</li>
+          <li>PDF с датой и геометкой</li>
+          <li>Визуальная сверка с планом</li>
+        </ul>
+        <a href="#form" class="btn" data-tariff="single" style="text-align:center;padding:14px;">Выбрать</a>
+      </div>
+      <div class="price-card featured">
+        <span class="badge">Предзаказ −50%</span>
+        <h3>Пакет «Старт»</h3>
+        <div class="price">950 ₽ <span class="old">1 900 ₽</span></div>
+        <div class="price-desc">10 проверок на один объект</div>
+        <ul>
+          <li>10 проверок по этапам</li>
+          <li>Хронологический PDF-отчёт</li>
+          <li>Карта расхождений с планом</li>
+          <li>Шаринг по ссылке</li>
+          <li>Приоритетная поддержка</li>
+        </ul>
+        <a href="#form" class="btn" data-tariff="start" style="text-align:center;padding:14px;">Забронировать</a>
+      </div>
+      <div class="price-card">
+        <h3>Асессор</h3>
+        <div class="price">1 500 ₽</div>
+        <div class="price-desc">за час разбора спорного случая</div>
+        <ul>
+          <li>Человек проверяет отчёт</li>
+          <li>Письменное заключение</li>
+          <li>Готово к приложению к претензии</li>
+        </ul>
+        <a href="#form" class="btn" data-tariff="assessor" style="text-align:center;padding:14px;">Запросить</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section id="form">
+  <div class="container">
+    <div class="form-wrap">
+      <div id="formContent">
+        <h3>Забронировать предзаказ</h3>
+        <p class="form-sub">Оставьте контакт — свяжемся в течение дня и расскажем, как начать.</p>
+        <form id="leadForm" novalidate>
+          <div class="form-group">
+            <label for="name">Имя <span class="req">*</span></label>
+            <input type="text" id="name" name="name" placeholder="Как к вам обращаться" required>
+            <div class="error-msg" id="nameError">Укажите имя</div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Телефон или мессенджер <span class="req">*</span></label>
+            <input type="text" id="phone" name="phone" placeholder="+7 900 000-00-00 или @username" required>
+            <div class="error-msg" id="phoneError">Укажите телефон или контакт в мессенджере</div>
+          </div>
+          <div class="form-group">
+            <label for="tariff">Тариф</label>
+            <select id="tariff" name="tariff">
+              <option value="start">Пакет «Старт» — 950 ₽ (предзаказ)</option>
+              <option value="single">Разовый отчёт — 490 ₽</option>
+              <option value="assessor">Асессор — 1 500 ₽/час</option>
+              <option value="unknown">Пока не знаю</option>
+            </select>
+          </div>
+          <div class="form-checkbox">
+            <input type="checkbox" id="consent" name="consent" required>
+            <label for="consent" style="font-weight:400;margin:0;font-size:13px;color:var(--muted);">
+              Согласен с <a href="privacy.html" target="_blank">политикой обработки персональных данных</a>
+            </label>
+          </div>
+          <div class="error-msg" id="consentError" style="margin-bottom:16px;">Нужно согласие на обработку данных</div>
+          <button type="submit" class="btn btn-lg" style="max-width:100%;">Отправить заявку</button>
+        </form>
+      </div>
+
+      <div class="form-success" id="formSuccess">
+        <div class="icon">✓</div>
+        <h3>Заявка отправлена</h3>
+        <p>Свяжемся с вами в течение дня. Спасибо!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="alt">
+  <div class="container">
+    <h2 class="section-title">Частые вопросы</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">А если я не разбираюсь в ремонте?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Отчёт показывает расхождения с планом визуально — вам не нужно знать технологий. Вы видите, где стена не совпадает с чертежом, а система фиксирует это с датой и геометкой.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Подойдёт для суда?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Отчёт фиксирует дату, время и место каждой проверки — это доказательство, которое можно приложить к претензии или иску. Это не заменяет судебную экспертизу, но даёт вам хронологию и основание для спора.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Бригада будет против?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Мы продаём напрямую собственнику, без посредников. Бригаде отчёт тоже выгоден: акт скрытых работ с геометкой защищает от необоснованных претензий. Но решение — за вами.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Нужно специальное оборудование?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Нет. Подойдёт обычный смартфон. LiDAR не требуется.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Когда запустится сервис?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Мы на этапе предзаказа. Оставьте заявку — свяжемся, расскажем о сроках и зафиксируем скидку 50%.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 ДоказательныйРемонт. <a href="privacy.html" target="_blank">Политика обработки персональных данных</a></p>
+    <p class="disclaimer">Сервис находится на этапе запуска. Отчёт является инструментом фиксации и предупреждения, а не окончательным судебным вердиктом.</p>
+  </div>
+</footer>
+
+<script>
+  // ---------- FAQ accordion ----------
+  document.querySelectorAll('.faq-q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.parentElement;
+      var answer = item.querySelector('.faq-a');
+      var isOpen = item.classList.contains('open');
+
+      document.querySelectorAll('.faq-item').forEach(function (i) {
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = null;
+      });
+
+      if (!isOpen) {
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // ---------- Form validation & submit ----------
+  var form = document.getElementById('leadForm');
+  var formContent = document.getElementById('formContent');
+  var formSuccess = document.getElementById('formSuccess');
+
+  function showError(id, show) {
+    var el = document.getElementById(id);
+    if (el) el.classList.toggle('show', show);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var valid = true;
+
+    var name = document.getElementById('name');
+    var phone = document.getElementById('phone');
+    var consent = document.getElementById('consent');
+
+    if (!name.value.trim()) {
+      name.classList.add('error'); showError('nameError', true); valid = false;
+    } else {
+      name.classList.remove('error'); showError('nameError', false);
+    }
+
+    if (!phone.value.trim()) {
+      phone.classList.add('error'); showError('phoneError', true); valid = false;
+    } else {
+      phone.classList.remove('error'); showError('phoneError', false);
+    }
+
+    if (!consent.checked) {
+      showError('consentError', true); valid = false;
+    } else {
+      showError('consentError', false);
+    }
+
+    if (!valid) return;
+
+    var data = {
+      name: name.value.trim(),
+      phone: phone.value.trim(),
+      tariff: document.getElementById('tariff').value
+    };
+
+    // ---------- Отправка данных ----------
+    // ВАРИАНТ A: отправка в свой backend (рекомендуется).
+    /*
+    fetch('https://your-backend.example.com/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    }).catch(function () {});
+    */
+
+    // ВАРИАНТ B: Google Forms / Tally / Formspree — просто вставьте action формы.
+
+    // Цель Яндекс.Метрики — «Заявка_предзаказ»
+    if (typeof ym === 'function') {
+      ym(XXXXXXX, 'reachGoal', 'lead_form_submit', data);
+    }
+
+    // Показ успеха
+    formContent.style.display = 'none';
+    formSuccess.classList.add('show');
+
+    console.log('LEAD:', data);
+  });
+
+  // Сброс ошибок при вводе
+  ['name', 'phone'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function () {
+      this.classList.remove('error');
+      showError(id + 'Error', false);
+    });
+  });
+
+  // Плавный скролл + предвыбор тарифа
+  document.querySelectorAll('a[href="#form"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+
+      var tariff = link.getAttribute('data-tariff');
+      var select = document.getElementById('tariff');
+
+      if (tariff && select) {
+        select.value = tariff;
+        // подсветка, чтобы пользователь увидел, что выбор применился
+        select.style.borderColor = '#ff6b35';
+        setTimeout(function () { select.style.borderColor = ''; }, 1200);
+      }
+
+      document.getElementById('form').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
